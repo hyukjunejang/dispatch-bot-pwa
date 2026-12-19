@@ -1,4 +1,4 @@
-종합방재센터 출동·통계 AI 분석 봇 - PWA 파일 (v6)
+종합방재센터 출동·통계 AI 분석 봇 - PWA 파일 (v7)
 
 구성 파일
 - index.html: 앱 화면, ↻ 최신화(스크립트+이미지 동시 갱신), ▲ 상단 감추기, OG 캐시 무효화(?v=6) 및 Google Apps Script 연결
@@ -8,7 +8,7 @@
 - og-image.jpg: 카카오톡/메신저 공유 미리보기 전용 1200x630 이미지
 
 연결 주소
-- https://script.google.com/macros/s/AKfycbxkpY9TLPBlaQf4bHX15v6SXRJTu7zVFR3oH6qoSOq09kq_Dl4sFde54dU1kXg_qUP8Gw/exec
+- https://script.google.com/macros/s/AKfycbwxZrP0HmNsSFsgahdA5b12wU64TkHiXV_6l3A4afBj30DvJ-Dgk08aglzTWcrFd3c_Rw/exec
 
 GitHub 업로드 방법
 1. GitHub 저장소(예: dispatch-bot-pwa) 루트에 압축 해제 파일들을 업로드해 덮어씁니다.
