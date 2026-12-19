@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "종합방재센터 출동·통계 AI 분석 봇",
+  "short_name": "출동·통계 AI",
+  "description": "종합방재센터 출동·통계 AI 분석 봇",
+  "lang": "ko-KR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101D35",
+  "theme_color": "#101D35",
+  "icons": [
+    {
+      "src": "./robot-avatar-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./robot-avatar-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
