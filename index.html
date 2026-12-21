@@ -8,14 +8,14 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="종합방재센터 출동·통계 AI 분석 봇">
   <meta property="og:description" content="출동 이력, 통계 현황 및 사고 유형 분석을 조회하는 AI 봇">
-  <meta property="og:image" content="https://hyukjunejang.github.io/dispatch-bot-pwa/og-image.jpg?v=6">
+  <meta property="og:image" content="https://hyukjunejang.github.io/dispatch-bot-pwa/og-image.jpg?v=7">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://hyukjunejang.github.io/dispatch-bot-pwa/">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" type="image/png" sizes="192x192" href="./robot-avatar-192.png">
-  <link rel="apple-touch-icon" sizes="192x192" href="./robot-avatar-512.png">
+  <link rel="manifest" href="./manifest.webmanifest?v=7">
+  <link rel="icon" type="image/png" sizes="192x192" href="./robot-avatar-192.png?v=7">
+  <link rel="apple-touch-icon" sizes="192x192" href="./robot-avatar-512.png?v=7">
   <title>종합방재센터 출동·통계 AI 분석 봇</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -97,19 +97,10 @@
       user-select: none;
       white-space: nowrap;
     }
-    .action-btn:hover {
-      background: #294878;
-    }
-    .action-btn:active {
-      transform: translateY(1px);
-    }
-    .action-btn.updating {
-      opacity: 0.7;
-      pointer-events: none;
-    }
-    .app.header-collapsed header {
-      display: none;
-    }
+    .action-btn:hover { background: #294878; }
+    .action-btn:active { transform: translateY(1px); }
+    .action-btn.updating { opacity: 0.7; pointer-events: none; }
+    .app.header-collapsed header { display: none; }
     .restore-header-btn {
       display: none;
       position: fixed;
@@ -129,9 +120,7 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
       backdrop-filter: blur(4px);
     }
-    .app.header-collapsed .restore-header-btn {
-      display: inline-flex;
-    }
+    .app.header-collapsed .restore-header-btn { display: inline-flex; }
     main {
       flex: 1;
       width: 100%;
@@ -160,10 +149,10 @@
   <div class="app" id="appRoot">
     <header id="appHeader">
       <div class="header-left">
-        <img id="headerIcon" src="./robot-avatar-192.png" alt="출동·통계 AI 분석 봇 아이콘">
+        <img id="headerIcon" src="./robot-avatar-192.png?v=7" alt="출동·통계 AI 분석 봇 아이콘">
         <div>
           <div class="title">종합방재센터 출동·통계 AI 분석 봇</div>
-          <div class="sub">출동 이력 · 통계 현황 · 사고 유형 통합 분석</div>
+          <div class="sub">출동 이력 · 통계 현황 · 사고 유형 통합 분석 (v2.4.1)</div>
         </div>
       </div>
       <div class="header-actions">
@@ -181,7 +170,7 @@
     <main>
       <iframe
         id="botFrame"
-        src="https://script.google.com/macros/s/AKfycbys3PqU5Li1cc9YIOEiEqp7cKOeNhVF5lr34e7TLUD2B_UczdUZW4cK7RYELDF8BNa-6w/exec"
+        src="https://script.google.com/macros/s/AKfycbx2eydHjkFmQOY_QkxOe3-FzZ0nuTGl2RWBsdZdR6vFjCwMnyecOjfskHTziiJJaHYbNw/exec"
         title="종합방재센터 출동·통계 AI 분석 봇"
         allow="clipboard-read; clipboard-write"
         loading="eager">
@@ -191,7 +180,7 @@
   </div>
   <script>
     (function () {
-      const GAS_BASE_URL = "https://script.google.com/macros/s/AKfycbys3PqU5Li1cc9YIOEiEqp7cKOeNhVF5lr34e7TLUD2B_UczdUZW4cK7RYELDF8BNa-6w/exec";
+      const GAS_BASE_URL = "https://script.google.com/macros/s/AKfycbx2eydHjkFmQOY_QkxOe3-FzZ0nuTGl2RWBsdZdR6vFjCwMnyecOjfskHTziiJJaHYbNw/exec";
       const appRoot = document.getElementById("appRoot");
       const hideBtn = document.getElementById("hideHeaderBtn");
       const showBtn = document.getElementById("showHeaderBtn");
@@ -200,7 +189,7 @@
       const headerIcon = document.getElementById("headerIcon");
       const statusHint = document.getElementById("statusHint");
       const STORAGE_KEY = "dispatch_bot_header_collapsed_v1";
-      const ASSET_VER_KEY = "dispatch_bot_asset_ver_v1";
+      const ASSET_VER_KEY = "dispatch_bot_asset_ver_v7";
 
       function applyAssetVersion(ver) {
         const v = encodeURIComponent(String(ver));
@@ -213,15 +202,11 @@
 
       function setCollapsed(collapsed) {
         appRoot.classList.toggle("header-collapsed", collapsed);
-        try {
-          localStorage.setItem(STORAGE_KEY, collapsed ? "1" : "0");
-        } catch (e) {}
+        try { localStorage.setItem(STORAGE_KEY, collapsed ? "1" : "0"); } catch (e) {}
       }
 
       try {
-        if (localStorage.getItem(STORAGE_KEY) === "1") {
-          appRoot.classList.add("header-collapsed");
-        }
+        if (localStorage.getItem(STORAGE_KEY) === "1") appRoot.classList.add("header-collapsed");
         const savedVer = localStorage.getItem(ASSET_VER_KEY);
         if (savedVer) applyAssetVersion(savedVer);
       } catch (e) {}
@@ -236,17 +221,20 @@
         statusHint.textContent = "최신 서비스 워커, 이미지 및 스크립트를 동기화하는 중입니다...";
 
         const stamp = Date.now();
-        let swWaiting = false;
+        let swReloaded = false;
 
         try {
           if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.addEventListener("controllerchange", () => {
+              if (!swReloaded) {
+                swReloaded = true;
+                window.location.reload();
+              }
+            }, { once: true });
             const regs = await navigator.serviceWorker.getRegistrations();
             await Promise.all(regs.map(async (r) => {
               await r.update().catch(() => {});
-              if (r.waiting) {
-                r.waiting.postMessage({ type: "SKIP_WAITING" });
-                swWaiting = true;
-              }
+              if (r.waiting) r.waiting.postMessage({ type: "SKIP_WAITING" });
             }));
           }
           if ("caches" in window) {
@@ -262,18 +250,11 @@
           console.warn("최신화 경고:", err);
         }
 
-        try {
-          localStorage.setItem(ASSET_VER_KEY, String(stamp));
-        } catch (e) {}
+        try { localStorage.setItem(ASSET_VER_KEY, String(stamp)); } catch (e) {}
         applyAssetVersion(stamp);
+        botFrame.src = GAS_BASE_URL;
 
-        const sep = GAS_BASE_URL.includes("?") ? "&" : "?";
-        botFrame.src = GAS_BASE_URL + sep + "_sync=" + stamp;
-
-        statusHint.textContent = swWaiting
-          ? "새 앱 쉘이 적용되었습니다. 화면이 완전히 바뀌지 않으면 앱을 닫았다 다시 열어주세요."
-          : "스크립트와 아이콘 이미지를 최신 상태로 다시 불러왔습니다.";
-
+        statusHint.textContent = "스크립트와 아이콘 이미지를 최신 상태로 다시 불러왔습니다.";
         setTimeout(() => {
           refreshBtn.textContent = prevText;
           refreshBtn.classList.remove("updating");
@@ -285,7 +266,7 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(err => {
+        navigator.serviceWorker.register("./sw.js?v=7").catch(err => {
           console.warn("서비스 워커 등록 실패:", err);
         });
       });
