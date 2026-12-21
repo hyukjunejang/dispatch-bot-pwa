@@ -1,4 +1,4 @@
-const CACHE_NAME = "dispatch-bot-pwa-v6";
+const CACHE_NAME = "dispatch-bot-pwa-v7";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -33,8 +33,23 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const request = event.request;
   const url = new URL(request.url);
-
   if (url.origin !== self.location.origin || request.method !== "GET") return;
+
+  const isHtmlNav = request.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("/index.html");
+  if (isHtmlNav) {
+    event.respondWith(
+      fetch(request, { cache: "no-store" })
+        .then(response => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request).then(cached => cached || caches.match("./index.html")))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(request).then(cached => {
