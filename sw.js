@@ -1,4 +1,4 @@
-const CACHE_NAME = "dispatch-bot-pwa-v7";
+const CACHE_NAME = "dispatch-bot-pwa-v7-244";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -51,16 +51,16 @@ self.addEventListener("fetch", event => {
     return;
   }
 
+  // 정적 자산(아이콘/OG/매니페스트): 네트워크 우선 갱신 후 캐시 폴백
   event.respondWith(
-    caches.match(request).then(cached => {
-      if (cached) return cached;
-      return fetch(request).then(response => {
+    fetch(request)
+      .then(response => {
         if (response && response.ok) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
         }
         return response;
-      });
-    })
+      })
+      .catch(() => caches.match(request))
   );
 });
