@@ -8,7 +8,7 @@
 - og-image.jpg: 카카오톡/메신저 공유 미리보기 전용 1200x630 이미지
 
 연결 주소
-- https://script.google.com/macros/s/AKfycby54N_F11JBXgQnHsCVryxLwO5jxt25JFaKvH9fO2Q6grlpK9fq5xE2S7RsGUbrmjMNRg/exec
+- https://script.google.com/macros/s/AKfycbys3PqU5Li1cc9YIOEiEqp7cKOeNhVF5lr34e7TLUD2B_UczdUZW4cK7RYELDF8BNa-6w/exec
 
 GitHub 업로드 방법
 1. GitHub 저장소(예: dispatch-bot-pwa) 루트에 압축 해제 파일들을 업로드해 덮어씁니다.
