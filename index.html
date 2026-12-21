@@ -33,8 +33,7 @@
       display: flex;
       flex-direction: column;
       width: 100%;
-      height: 100%;
-      min-height: 100dvh;
+      height: 100dvh;
     }
     header {
       display: flex;
@@ -124,7 +123,6 @@
     main {
       flex: 1;
       width: 100%;
-      height: 100%;
       min-height: 0;
     }
     iframe {
@@ -152,7 +150,7 @@
         <img id="headerIcon" src="./robot-avatar-192.png?v=7" alt="출동·통계 AI 분석 봇 아이콘">
         <div>
           <div class="title">종합방재센터 출동·통계 AI 분석 봇</div>
-          <div class="sub">출동 이력 · 통계 현황 · 사고 유형 통합 분석 (v2.4.1)</div>
+          <div class="sub">출동 이력 · 통계 현황 · 사고 유형 통합 분석 (v2.4.4)</div>
         </div>
       </div>
       <div class="header-actions">
@@ -221,20 +219,17 @@
         statusHint.textContent = "최신 서비스 워커, 이미지 및 스크립트를 동기화하는 중입니다...";
 
         const stamp = Date.now();
-        let swReloaded = false;
+        let swWaiting = false;
 
         try {
           if ("serviceWorker" in navigator) {
-            navigator.serviceWorker.addEventListener("controllerchange", () => {
-              if (!swReloaded) {
-                swReloaded = true;
-                window.location.reload();
-              }
-            }, { once: true });
             const regs = await navigator.serviceWorker.getRegistrations();
             await Promise.all(regs.map(async (r) => {
               await r.update().catch(() => {});
-              if (r.waiting) r.waiting.postMessage({ type: "SKIP_WAITING" });
+              if (r.waiting) {
+                r.waiting.postMessage({ type: "SKIP_WAITING" });
+                swWaiting = true;
+              }
             }));
           }
           if ("caches" in window) {
@@ -254,7 +249,9 @@
         applyAssetVersion(stamp);
         botFrame.src = GAS_BASE_URL;
 
-        statusHint.textContent = "스크립트와 아이콘 이미지를 최신 상태로 다시 불러왔습니다.";
+        statusHint.textContent = swWaiting
+          ? "새 앱 쉘이 준비되었습니다. 화면이 완전히 바뀌지 않으면 앱을 닫았다 다시 열어주세요."
+          : "스크립트와 아이콘 이미지를 최신 상태로 다시 불러왔습니다.";
         setTimeout(() => {
           refreshBtn.textContent = prevText;
           refreshBtn.classList.remove("updating");
@@ -266,7 +263,7 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=7").catch(err => {
+        navigator.serviceWorker.register("./sw.js").catch(err => {
           console.warn("서비스 워커 등록 실패:", err);
         });
       });
