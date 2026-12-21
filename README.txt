@@ -1,7 +1,7 @@
 종합방재센터 출동·통계 AI 분석 봇 - PWA 패키지 (v7 · v2.4.1 연동)
 
 연결 스크립트 URL
-- https://script.google.com/macros/s/AKfycbx2eydHjkFmQOY_QkxOe3-FzZ0nuTGl2RWBsdZdR6vFjCwMnyecOjfskHTziiJJaHYbNw/exec
+- https://script.google.com/macros/s/AKfycbwc-8jHDTf4iaVCz2pEDi_qSEAHWBJ5ywMkQosEb4bHS83R3F77M35hPkG-NrIs7EzMZw/exec
 
 구성 파일
 - index.html: 새 GAS 배포 URL 연동, controllerchange 자동 리로드, _sync 쿼리 제거로 세션 유지 안정화
