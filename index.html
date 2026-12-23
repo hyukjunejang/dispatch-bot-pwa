@@ -8,14 +8,14 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="종합방재센터 출동·통계 AI 분석 봇">
   <meta property="og:description" content="출동 이력, 통계 현황 및 사고 유형 분석을 조회하는 AI 봇">
-  <meta property="og:image" content="https://hyukjunejang.github.io/dispatch-bot-pwa/og-image.jpg?v=7">
+  <meta property="og:image" content="https://hyukjunejang.github.io/dispatch-bot-pwa/og-image.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://hyukjunejang.github.io/dispatch-bot-pwa/">
-  <link rel="manifest" href="./manifest.webmanifest?v=7">
-  <link rel="icon" type="image/png" sizes="192x192" href="./robot-avatar-192.png?v=7">
-  <link rel="apple-touch-icon" sizes="192x192" href="./robot-avatar-512.png?v=7">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./robot-avatar-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="./robot-avatar-512.png">
   <title>종합방재센터 출동·통계 AI 분석 봇</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -147,10 +147,10 @@
   <div class="app" id="appRoot">
     <header id="appHeader">
       <div class="header-left">
-        <img id="headerIcon" src="./robot-avatar-192.png?v=7" alt="출동·통계 AI 분석 봇 아이콘">
+        <img id="headerIcon" src="./robot-avatar-192.png" alt="출동·통계 AI 분석 봇 아이콘">
         <div>
           <div class="title">종합방재센터 출동·통계 AI 분석 봇</div>
-          <div class="sub">출동 이력 · 통계 현황 · 사고 유형 통합 분석 (v2.4.4)</div>
+          <div class="sub">출동 이력 · 통계 현황 · 사고 유형 통합 분석</div>
         </div>
       </div>
       <div class="header-actions">
@@ -168,7 +168,7 @@
     <main>
       <iframe
         id="botFrame"
-        src="https://script.google.com/macros/s/AKfycbwc-8jHDTf4iaVCz2pEDi_qSEAHWBJ5ywMkQosEb4bHS83R3F77M35hPkG-NrIs7EzMZw/exec"
+        src="https://script.google.com/macros/s/AKfycbwF34JufE7eCSJVZX2WzYGYP5GXyRv8JB1dDEwWVKSczy5gjTytZfXMohGkx7f8Ztvgfw/exec"
         title="종합방재센터 출동·통계 AI 분석 봇"
         allow="clipboard-read; clipboard-write"
         loading="eager">
@@ -178,7 +178,7 @@
   </div>
   <script>
     (function () {
-      const GAS_BASE_URL = "https://script.google.com/macros/s/AKfycbwc-8jHDTf4iaVCz2pEDi_qSEAHWBJ5ywMkQosEb4bHS83R3F77M35hPkG-NrIs7EzMZw/exec";
+      const GAS_BASE_URL = "https://script.google.com/macros/s/AKfycbwF34JufE7eCSJVZX2WzYGYP5GXyRv8JB1dDEwWVKSczy5gjTytZfXMohGkx7f8Ztvgfw/exec";
       const appRoot = document.getElementById("appRoot");
       const hideBtn = document.getElementById("hideHeaderBtn");
       const showBtn = document.getElementById("showHeaderBtn");
@@ -186,8 +186,8 @@
       const botFrame = document.getElementById("botFrame");
       const headerIcon = document.getElementById("headerIcon");
       const statusHint = document.getElementById("statusHint");
-      const STORAGE_KEY = "dispatch_bot_header_collapsed_v1";
-      const ASSET_VER_KEY = "dispatch_bot_asset_ver_v7";
+      const STORAGE_KEY = "dispatch_bot_header_collapsed";
+      const ASSET_VER_KEY = "dispatch_bot_asset_ver";
 
       function applyAssetVersion(ver) {
         const v = encodeURIComponent(String(ver));
@@ -263,7 +263,7 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(err => {
+        navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(err => {
           console.warn("서비스 워커 등록 실패:", err);
         });
       });
