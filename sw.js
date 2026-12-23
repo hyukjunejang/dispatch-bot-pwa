@@ -1,4 +1,4 @@
-const CACHE_NAME = "dispatch-bot-pwa-v7-244";
+const CACHE_NAME = "dispatch-bot-pwa-live";
 const APP_FILES = [
   "./",
   "./index.html",
